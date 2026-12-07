@@ -152,7 +152,6 @@ def load_uci_heart_disease():
 # 4. ANTARMUKA PENGGUNA (STREAMLIT UI)
 # ==========================================================
 st.title("Fuzzy C-Means (FCM) Clustering")
-st.caption("Implementasi *From Scratch* pada Dataset UCI Heart Disease (Cleveland)")
 
 # --- SIDEBAR KONTROL ---
 with st.sidebar:
