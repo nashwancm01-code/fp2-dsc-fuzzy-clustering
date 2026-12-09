@@ -4,19 +4,13 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
 
-# ==========================================================
 # 1. KONFIGURASI HALAMAN STREAMLIT
-# ==========================================================
 st.set_page_config(
     page_title="FCM Clustering - UCI Heart Disease",
-    page_icon="🫀",
     layout="wide"
 )
 
-# ==========================================================
 # 2. ALGORITMA FUZZY C-MEANS (FROM SCRATCH)
-#    Mengacu pada rumus & struktur kode di PPT DSC 4
-# ==========================================================
 class FuzzyCMeans:
     def __init__(self, c=3, m=2.0, tolerance=0.01, max_iter=100, seed=42):
         self.c = c                  # Jumlah cluster (c)
@@ -133,9 +127,7 @@ class FuzzyCMeans:
         return np.array(labels), np.array(self.v), np.array(self.u)
 
 
-# ==========================================================
 # 3. FUNGSI LOAD DATASET UCI HEART DISEASE
-# ==========================================================
 COLUMNS = [
     "Age", "Sex", "CP", "Trestbps", "Chol", "FBS", "RestECG",
     "Thalach", "Exang", "OldPeak", "Slope", "CA", "Thal", "Target"
@@ -148,9 +140,7 @@ def load_uci_heart_disease():
     return df
 
 
-# ==========================================================
 # 4. ANTARMUKA PENGGUNA (STREAMLIT UI)
-# ==========================================================
 st.title("Fuzzy C-Means (FCM) Clustering")
 
 # --- SIDEBAR KONTROL ---
@@ -312,5 +302,27 @@ with tab2:
     st.dataframe(u_df, use_container_width=True)
 
 with tab3:
-    st.subheader("Preview Dataset UCI Heart Disease")
+    st.subheader("📖 Kamus Fitur Dataset UCI Heart Disease")
+    st.caption("Fitur bertipe **Kontinu** paling cocok digunakan untuk Fuzzy C-Means karena sebaran angkanya luas.")
+
+    kamus_data = [
+        {"Fitur": "Age", "Arti": "Usia pasien", "Tipe": "Kontinu", "Keterangan Nilai / Kode": "Dalam tahun"},
+        {"Fitur": "Trestbps", "Arti": "Tekanan darah istirahat", "Tipe": "Kontinu", "Keterangan Nilai / Kode": "Dalam mm Hg"},
+        {"Fitur": "Chol", "Arti": "Kadar kolesterol serum", "Tipe": "Kontinu", "Keterangan Nilai / Kode": "Dalam mg/dl"},
+        {"Fitur": "Thalach", "Arti": "Detak jantung maksimum", "Tipe": "Kontinu", "Keterangan Nilai / Kode": "Detak per menit (bpm)"},
+        {"Fitur": "OldPeak", "Arti": "Depresi ST akibat olahraga", "Tipe": "Kontinu", "Keterangan Nilai / Kode": "Nilai EKG (skala 0 – 6.2)"},
+        {"Fitur": "Sex", "Arti": "Jenis kelamin", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "1 = Laki-laki, 0 = Perempuan"},
+        {"Fitur": "CP", "Arti": "Tipe nyeri dada (Chest Pain)", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "1–4 (tingkatan tipe nyeri)"},
+        {"Fitur": "FBS", "Arti": "Gula darah puasa > 120 mg/dl", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "1 = Ya, 0 = Tidak"},
+        {"Fitur": "RestECG", "Arti": "Hasil EKG saat istirahat", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "0 = Normal, 1–2 = Ada kelainan"},
+        {"Fitur": "Exang", "Arti": "Nyeri dada saat olahraga", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "1 = Ya, 0 = Tidak"},
+        {"Fitur": "Slope", "Arti": "Kemiringan segmen ST", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "1 = Naik, 2 = Datar, 3 = Turun"},
+        {"Fitur": "CA", "Arti": "Jumlah pembuluh darah utama", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "0 – 3"},
+        {"Fitur": "Thal", "Arti": "Kondisi Thalassemia", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "3 = Normal, 6 = Cacat tetap, 7 = Reversibel"},
+        {"Fitur": "Target", "Arti": "Diagnosis penyakit jantung", "Tipe": "Kategorikal", "Keterangan Nilai / Kode": "0 = Sehat, 1–4 = Ada indikasi"},
+    ]
+    st.dataframe(pd.DataFrame(kamus_data), use_container_width=True, hide_index=True)
+
+    st.divider()
+    st.subheader("🗂️ Preview Dataset Mentah")
     st.dataframe(df, use_container_width=True)
