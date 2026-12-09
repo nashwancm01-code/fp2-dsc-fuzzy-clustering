@@ -177,10 +177,12 @@ try:
         df = load_uci_heart_disease()
     elif uploaded_file is not None:
         df = pd.read_csv(uploaded_file, na_values="?")
-        # Jika baris pertama ternyata angka (tidak ada header), baca ulang pakai COLUMNS
-        if all(col.replace(".", "", 1).isdigit() for col in df.columns):
+        try:
+            float(df.columns[0])  # Cek apakah kolom pertama berupa angka (tanpa header)
             uploaded_file.seek(0)
             df = pd.read_csv(uploaded_file, names=COLUMNS, na_values="?")
+        except ValueError:
+            pass
     else:
         st.info("Silakan upload file `.csv` atau `.data` di sidebar, atau pilih sumber **Otomatis (UCI Repository)**.")
         st.stop()
