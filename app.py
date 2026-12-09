@@ -147,10 +147,10 @@ st.title("Fuzzy C-Means (FCM) Clustering")
 with st.sidebar:
     st.header("Pengaturan Parameter")
 
-    data_source = st.radio("Sumber Dataset", ["Otomatis (UCI Repository)", "Upload CSV Sendiri"])
+    data_source = st.radio("Sumber Dataset", ["Otomatis (UCI Repository)", "Upload CSV / DATA Sendiri"])
     uploaded_file = None
-    if data_source == "Upload CSV Sendiri":
-        uploaded_file = st.file_uploader("Upload file .csv", type=["csv"])
+    if data_source == "Upload CSV / DATA Sendiri":
+        uploaded_file = st.file_uploader("Upload file .csv / .data", type=["csv", "data"])
 
     st.divider()
     st.subheader("Parameter FCM")
@@ -176,9 +176,13 @@ try:
     if data_source == "Otomatis (UCI Repository)":
         df = load_uci_heart_disease()
     elif uploaded_file is not None:
-        df = pd.read_csv(uploaded_file)
+        df = pd.read_csv(uploaded_file, na_values="?")
+        # Jika baris pertama ternyata angka (tidak ada header), baca ulang pakai COLUMNS
+        if all(col.replace(".", "", 1).isdigit() for col in df.columns):
+            uploaded_file.seek(0)
+            df = pd.read_csv(uploaded_file, names=COLUMNS, na_values="?")
     else:
-        st.info("Silakan upload file CSV di sidebar, atau pilih sumber **Otomatis (UCI Repository)**.")
+        st.info("Silakan upload file `.csv` atau `.data` di sidebar, atau pilih sumber **Otomatis (UCI Repository)**.")
         st.stop()
 except Exception as e:
     st.error(f"Gagal memuat dataset: {e}")
