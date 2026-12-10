@@ -35,7 +35,7 @@ class FuzzyCMeans:
         return u
 
     def _power_matrix(self, u):
-        """Memangkatkan setiap elemen matriks U dengan bobot m' (seperti fungsi power() di PPT)."""
+        """Memangkatkan setiap elemen matriks U dengan bobot m'."""
         return [[val ** self.m for val in row] for row in u]
 
     def _calculate_centers(self, u, dat):
